@@ -7,7 +7,21 @@ import {
     updateOrganization
 } from '../models/organizations.js';
 
-const DEFAULT_LOGO = '/images/default-org.png';
+const ORG_LOGOS = [
+    '/images/org1.png',
+    '/images/org2.png',
+    '/images/org3.png',
+    '/images/org4.png',
+    '/images/org5.png',
+    '/images/org6.png',
+    '/images/org7.png',
+    '/images/org8.png'
+];
+
+const getRandomOrgLogo = () => {
+    const randomIndex = Math.floor(Math.random() * ORG_LOGOS.length);
+    return ORG_LOGOS[randomIndex];
+};
 
 const buildOrganizationPayload = ({ name, description, contact_email, logo }) => ({
     name: typeof name === 'string' ? name.trim() : '',
@@ -15,7 +29,7 @@ const buildOrganizationPayload = ({ name, description, contact_email, logo }) =>
     contact_email: typeof contact_email === 'string' ? contact_email.trim() : '',
     logo: typeof logo === 'string' && logo.trim().length > 0
         ? logo.trim()
-        : DEFAULT_LOGO
+        : getRandomOrgLogo()
 });
 
 export const showOrganizationsPage = async (req, res) => {
@@ -73,7 +87,7 @@ export const showNewOrganizationForm = async (req, res) => {
                 name: '',
                 description: '',
                 contact_email: '',
-                logo: ''
+                logo: getRandomOrgLogo()
             },
             error: null
         });
