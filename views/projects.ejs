@@ -2,26 +2,32 @@
 
 <main class="container">
     <h1><%= title %></h1>
+    <p>Explore upcoming service projects and join community initiatives:</p>
 
-    <div class="actions" style="margin-bottom: 1rem;">
-        <a href="/new-project">Create New Service Project</a>
-    </div>
-
-    <% if (projects && projects.length > 0) { %>
-        <ul>
-            <% projects.forEach(project => { %>
-                <li>
-                    <!-- Enlace al detalle del proyecto -->
-                    <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a> 
-                    — Organizado por: 
-                    <!-- Enlace a los detalles de la organización -->
-                    <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
-                </li>
-            <% }) %>
-        </ul>
-    <% } else { %>
-        <p>No upcoming projects found.</p>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+        <div class="actions" style="margin-top: 1rem;">
+            <a href="/new-project">Add New Service Project</a>
+        </div>
     <% } %>
+
+    <div class="projects-section" style="margin-top: 1.5rem;">
+        <% if (projects && projects.length > 0) { %>
+            <ul class="projects-list">
+                <% projects.forEach(project => { %>
+                    <li>
+                        <a href="/project/<%= project.project_id %>">
+                            <strong><%= project.title %></strong>
+                        </a>
+                        <% if (project.location || project.date) { %>
+                            <span> — <%= project.location || '' %><% if (project.date) { %> (<%= project.date %>)<% } %></span>
+                        <% } %>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p>No upcoming projects found at this time.</p>
+        <% } %>
+    </div>
 </main>
 
 <%- include('partials/footer') %>

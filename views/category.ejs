@@ -22,8 +22,10 @@
     </div>
 
     <br>
-    <a href="/edit-category/<%= category.category_id %>">Edit Category</a>
-    <br><br>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/edit-category/<%= category.category_id %>">Edit Category</a>
+        <br><br>
+    <% } %>
     <a href="/categories">← Back to Categories</a>
 </main>
 
